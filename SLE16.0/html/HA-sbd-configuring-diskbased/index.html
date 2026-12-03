@@ -41,7 +41,7 @@
     ],
     "dateCreated": "2025-11-04T00:00+02:00",
     "dateModified": "2026-09-18T00:00+02:00",
-    "datePublished": "2026-12-03T05:11+02:00",
+    "datePublished": "2026-12-03T05:30+02:00",
     "about": [
       {
         "@type": "Thing",
@@ -124,12 +124,11 @@
             cluster. It accepts fencing requests from <code class="systemitem">pacemaker-controld</code>.
             It can also check the status of the fencing device.
         </p></dd><dt id="id-1.2.2.2.2"><span class="term">Fence agent</span></dt><dd><p>
-  Each type of fencing device can be controlled by a specific <span><em class="emphasis">fence agent</em></span>,
-  a <code class="literal">stonith</code>-class resource agent that acts as an interface between the cluster
-  and the fencing device. Starting or stopping a fencing resource means registering or deregistering
-  the fencing device with the <code class="systemitem">pacemaker-fenced</code> daemon and does not perform
-  any operation on the device itself. Monitoring a fencing resource means logging in to the device
-  to verify that it works.
+  Each type of fencing device can be controlled by a specific <span><em class="emphasis">fence agent</em></span>
+  that acts as an interface between the cluster and the fencing device. Starting or stopping
+  a fencing resource means registering or deregistering the fencing device with the
+  <code class="systemitem">pacemaker-fenced</code> daemon and does not perform any operation on the device
+  itself. Monitoring a fencing resource means logging in to the device to verify that it works.
 </p></dd><dt id="id-1.2.2.2.3"><span class="term">Fencing device</span></dt><dd><p>
             The fencing device is the actual physical device that resets or powers off a node when
             requested by the cluster via the fence agent. The device you use depends on your budget
@@ -170,9 +169,9 @@
       command.
     </p><p>
       For details about a specific fence agent, run the
-      <code class="command">crm ra info stonith:fence_<em class="replaceable">AGENT</em></code> command.
+      <code class="command">crm ra info fence_<em class="replaceable">AGENT</em></code> command.
     </p></section></section><section xml:lang="en" class="sect1" id="ha-sbd-what-is" data-id-title="What is SBD?"><div class="titlepage"><div><div><div class="title-container"><h2 class="title"><span class="title-number-name"><span class="title-number">2 </span><span class="title-name">What is SBD?</span></span> <a title="Permalink" class="permalink" href="index.html#ha-sbd-what-is">#</a></h2><div class="icons"><a target="_blank" class="icon-reportbug" title="Report an issue"> </a></div></div></div><div><div class="abstract"><p>
-        SBD (Storage-Based Death or Storage-Based Death) provides a node fencing mechanism without using
+        SBD (Storage-Based Death) provides a node fencing mechanism without using
         an external power-off device. The software component (the SBD daemon) works together with
         a watchdog device to ensure that misbehaving nodes are fenced. SBD can be used in
         disk-based mode with shared block storage, or in diskless mode using only the watchdog.
@@ -280,7 +279,7 @@
         running, not during the initial cluster setup.
       </p></div></div></div></div><div id="id-1.5.2" data-id-title="Cluster restart required" class="admonition important normal"><img class="symbol" alt="Important" title="Important" src="static/images/icon-important.svg"/><div class="admon-title">Important: Cluster restart required</div><p>
     In this procedure, the setup script checks whether it is safe to restart the cluster services
-    automatically. If any non-<code class="literal">stonith</code> resources are running, the script warns
+    automatically. If any non-<code class="literal">fence</code> resources are running, the script warns
     you to restart the cluster services manually. This allows you to put the cluster into
     maintenance mode first to avoid resource downtime. However, be aware that the resources won't
     have cluster protection while in maintenance mode.
@@ -325,7 +324,7 @@
         The script initializes SBD on the shared storage device, creates a
         <code class="literal">fence_sbd</code> cluster resource, and updates the SBD configuration
         file and timeout settings. The script also checks whether it is safe to restart the cluster
-        services automatically. If any non-<code class="literal">stonith</code> resources are running, the
+        services automatically. If any non-<code class="literal">fence</code> resources are running, the
         script warns you to restart the cluster services manually.
       </p></li><li class="step"><p>
     If you need to restart the cluster services manually, follow these steps to minimize

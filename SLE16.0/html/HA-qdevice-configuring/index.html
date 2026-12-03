@@ -41,7 +41,7 @@
     ],
     "dateCreated": "2025-11-04T00:00+02:00",
     "dateModified": "2026-09-18T00:00+02:00",
-    "datePublished": "2026-12-03T05:10+02:00",
+    "datePublished": "2026-12-03T05:28+02:00",
     "about": [
       {
         "@type": "Thing",
@@ -191,7 +191,7 @@
         installed and running, not during the initial cluster setup.
       </p></div></div></div></div><div id="id-1.4.2" data-id-title="Cluster restart might be required" class="admonition important normal"><img class="symbol" alt="Important" title="Important" src="static/images/icon-important.svg"/><div class="admon-title">Important: Cluster restart might be required</div><p>
       The setup script checks if a cluster restart is required and whether it is safe to do so
-      automatically. If any non-<code class="literal">stonith</code> resources are running, the script warns
+      automatically. If any non-<code class="literal">fence</code> resources are running, the script warns
       you to restart the cluster services manually. This allows you to put the cluster into
       maintenance mode first to avoid resource downtime. However, be aware that the resources won't
       have cluster protection while in maintenance mode.
@@ -292,7 +292,7 @@
         configuration, including generating CA and server certificates and starting the
         <code class="systemitem">corosync-qnetd</code> service. The script also checks whether a
         cluster restart is required and whether it is safe to do so automatically. If any
-        non-<code class="literal">stonith</code> resources are running, the script warns you to restart
+        non-<code class="literal">fence</code> resources are running, the script warns you to restart
         the cluster services manually.
       </p></li><li class="step"><p>
     If you need to restart the cluster services manually, follow these steps to minimize
